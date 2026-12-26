@@ -8,7 +8,7 @@ Run `npm run dev` and open http://127.0.0.1:4173. Run `npm run check` for JavaSc
 
 ## Render deployment
 
-Create a Render Blueprint from this repository's `gh-pages` branch using `render.yaml`. It defines a static site built with `npm run build`, publishes `dist/`, and adds `jacobbacus.com` as the custom domain. Render also adds `www.jacobbacus.com` and redirects it to the root domain. Once the Blueprint is merged, subsequent pushes to the linked branch deploy automatically.
+Create a Render Blueprint from this repository's `main` branch using `render.yaml`. It defines a static site built with `npm run build`, publishes `dist/`, and adds `jacobbacus.com` as the custom domain. Render also adds `www.jacobbacus.com` and redirects it to the root domain. Once the Blueprint is merged, subsequent pushes to the linked branch deploy automatically.
 
 After the service is created, configure DNS at the domain's DNS provider using the values shown in Render's Custom Domains settings. Typically the root uses an ALIAS/ANAME pointing to the site's `onrender.com` hostname (or an A record if the DNS provider does not support these), and `www` uses a CNAME to that hostname. Cloudflare requires a flattened CNAME for the root instead of an A record. Remove conflicting address records as directed by Render, then verify the domain in Render and wait for its TLS certificate. See [Render's DNS instructions](https://render.com/docs/configure-other-dns) and [custom domain guide](https://render.com/docs/custom-domains).
 
